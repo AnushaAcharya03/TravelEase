@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bali Trip Plan — TravelEase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; border-bottom: 1px solid #f0f0f0; }
+    .nav-logo { font-size: 1.1rem; font-weight: 800; }
+    .nav-back { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #333; }
+    .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+    .trip-title h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .trip-title p { color: #7c3aed; font-size: 1rem; font-weight: 500; margin-bottom: 16px; }
+    .tags { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tag { background: #f4f4f4; border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; color: #444; font-weight: 500; }
+    .actions { display: flex; gap: 20px; justify-content: flex-end; margin-bottom: 20px; }
+    .action-btn { background: none; border: none; font-size: 0.9rem; color: #555; cursor: pointer; }
+    .hero-wrap { position: relative; margin-bottom: 20px; border-radius: 16px; overflow: hidden; }
+    .hero-wrap img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .hero-wrap .hero-text { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%); display: flex; align-items: flex-end; padding: 32px; }
+    .hero-wrap .hero-text h2 { color: white; font-size: 1.8rem; font-weight: 800; text-align: center; width: 100%; }
+    .accordion { border: 1.5px solid #e8e8e8; border-radius: 12px; margin-bottom: 32px; overflow: hidden; }
+    .accordion-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer; background: #fff; border: none; width: 100%; font-family: 'Inter', sans-serif; }
+    .accordion-left { display: flex; align-items: center; gap: 12px; }
+    .acc-icon { width: 36px; height: 36px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+    .accordion-header span { font-size: 1rem; font-weight: 600; }
+    .chevron { font-size: 1rem; color: #aaa; }
+    .accordion-body { padding: 0 20px 20px; display: none; }
+    .accordion-body.open { display: block; }
+    .day-section { margin-bottom: 36px; }
+    .day-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+    .activity-card { border: 1.5px solid #efefef; border-radius: 12px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; gap: 16px; }
+    .activity-left { flex: 1; }
+    .activity-time { font-size: 0.8rem; color: #aaa; margin-bottom: 10px; }
+    .activity-name { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .act-icon { width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.85rem; flex-shrink: 0; }
+    .activity-desc { font-size: 0.88rem; color: #777; margin-bottom: 12px; }
+    .book-link { color: #7c3aed; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .activity-img { width: 100px; height: 80px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+    .hotels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+    .hotel-card { border: 1.5px solid #efefef; border-radius: 12px; overflow: hidden; }
+    .hotel-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .hotel-body { padding: 14px; }
+    .hotel-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .hotel-body p { font-size: 0.82rem; color: #777; }
+    .add-activity { color: #555; font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 12px 0; border: none; background: none; font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body>
+<nav>
+  <button class="nav-back" onclick="history.back()">←</button>
+  <div class="nav-logo">🌴 TravelEase</div>
+  <div style="width:40px"></div>
+</nav>
+<div class="container">
+  <div class="trip-title">
+    <h1>Travel Planner 🌴</h1>
+    <p>Plan your dream trip with personalized itineraries.</p>
+    <div class="tags"><span class="tag">5 days</span><span class="tag">Bali</span><span class="tag">Cultural & Relaxation</span></div>
+  </div>
+  <div class="actions">
+    <button class="action-btn">↺ Rerun</button><button class="action-btn">⎘ Copy</button><button class="action-btn">💾 Save</button><button class="action-btn">↗ Share</button>
+  </div>
+  <div class="hero-wrap">
+    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=80" alt="Bali">
+    <div class="hero-text"><h2>Cultural & Relaxation in Bali</h2></div>
+  </div>
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)"><div class="accordion-left"><div class="acc-icon">✈️</div><span>Find flights</span></div><span class="chevron">▾</span></button>
+    <div class="accordion-body"><p>Fly to Ngurah Rai International Airport (DPS). Check <a href="https://www.skyscanner.com" target="_blank" style="color:#7c3aed">Skyscanner</a> for deals.</p></div>
+  </div>
+  <div class="day-section">
+    <div class="day-title">Day 1 - Ubud Culture</div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">8:00 AM</div><div class="activity-name"><div class="act-icon">🍽️</div>Cafe Lotus Ubud</div><div class="activity-desc">Breakfast with a stunning view of the lotus pond and Pura Taman Saraswati temple</div></div></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">10:00 AM</div><div class="activity-name"><div class="act-icon">🚶</div>Tegalalang Rice Terraces</div><div class="activity-desc">Walk through the iconic emerald-green rice terraces of Ubud</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80" alt="Rice Terraces"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">1:00 PM</div><div class="activity-name"><div class="act-icon">🚶</div>Ubud Monkey Forest</div><div class="activity-desc">Walk through the sacred monkey forest sanctuary with hundreds of playful monkeys</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=300&q=80" alt="Monkey Forest"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">7:00 PM</div><div class="activity-name"><div class="act-icon">🎭</div>Kecak Fire Dance</div><div class="activity-desc">Watch the mesmerizing traditional Kecak dance performance at Uluwatu Temple</div><a class="book-link" href="#">🎟 Book a Tour</a></div></div>
+    <button class="add-activity">+ Add activity</button>
+  </div>
+  <div class="day-section">
+    <div class="day-title">Day 2 - Temples & Beach</div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">8:00 AM</div><div class="activity-name"><div class="act-icon">🍽️</div>Warung Babi Guling</div><div class="activity-desc">Try the famous Bali suckling pig — a must-eat local breakfast experience</div></div></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">10:00 AM</div><div class="activity-name"><div class="act-icon">🚶</div>Tanah Lot Temple</div><div class="activity-desc">Visit the iconic sea temple perched on a rock formation in the ocean</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=300&q=80" alt="Tanah Lot"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">1:00 PM</div><div class="activity-name"><div class="act-icon">🚶</div>Seminyak Beach</div><div class="activity-desc">Relax on the golden sands of Seminyak and enjoy beach clubs</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&q=80" alt="Beach"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">4:00 PM</div><div class="activity-name"><div class="act-icon">🧘</div>Balinese Cooking Class</div><div class="activity-desc">Learn to cook authentic Balinese dishes with a local chef</div><a class="book-link" href="#">🎟 Book a Tour</a></div></div>
+    <div class="accordion" style="margin-top:16px">
+      <button class="accordion-header" onclick="toggleAcc(this)"><div class="accordion-left"><div class="acc-icon">🏨</div><span>Find hotels in Bali</span></div><span class="chevron">▾</span></button>
+      <div class="accordion-body"><p>Stay at a luxury villa with private pool in Seminyak or Ubud</p><br><button style="background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;">Find hotels →</button></div>
+    </div>
+    <button class="add-activity">+ Add activity</button>
+  </div>
+   <div class="section-title">Recommended Hotels</div>
+  <div class="hotels-grid">
+    <div class="hotel-card" onclick="openBooking('Four Seasons Resort Bali','Sayan, Ubud, Bali','₹18,999')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>Four Seasons Resort Bali</h4><p>Iconic resort nestled in the Ayung River valley with private villas.</p></div>
+    </div>
+    <div class="hotel-card" onclick="openBooking('Alaya Resort Ubud','Jalan Hanoman, Ubud, Bali','₹9,499')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>Alaya Resort Ubud</h4><p>Stylish boutique resort surrounded by lush tropical gardens.</p></div>
+    </div>
+    <div class="hotel-card" onclick="openBooking('Kuta Seaview Boutique Resort','Kuta Beach, Bali','₹5,299')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>Kuta Seaview Boutique Resort</h4><p>Beachfront resort with stunning sunset views over Kuta Beach.</p></div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="hotelModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:white;border-radius:20px;padding:36px;max-width:460px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+      <button onclick="closeBooking()" style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#aaa;">×</button>
+      <div id="bForm">
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px;">Book Your Stay</h2>
+        <p style="color:#888;font-size:0.9rem;margin-bottom:20px;">Fill in your details to confirm the reservation</p>
+        <div style="background:#f8f4ff;border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div id="bHotelName" style="font-size:1rem;font-weight:700;"></div>
+            <div id="bHotelDesc" style="font-size:0.8rem;color:#888;margin-top:3px;"></div>
+          </div>
+          <div id="bHotelPrice" style="font-size:1.3rem;font-weight:800;color:#7c3aed;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">First Name</label><input id="bFname" type="text" placeholder="Anusha" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Last Name</label><input id="bLname" type="text" placeholder="Acharya" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Email Address</label>
+          <input id="bEmail" type="email" placeholder="you@email.com" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+        </div>
+        <div style="margin-bottom:14px;">
+  <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Phone Number</label>
+  <input id="bPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Check In</label><input id="bCheckin" type="date" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Check Out</label><input id="bCheckout" type="date" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Room Type</label>
+          <select id="bRoom" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+            <option>Deluxe Villa</option><option>Private Pool Villa</option><option>Garden Suite</option><option>Rice Field View Room</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Card Number</label>
+          <input id="bCard" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Expiry (MM/YY)</label><input type="text" placeholder="08/27" maxlength="5" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">CVV</label><input type="text" placeholder="123" maxlength="3" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <button onclick="confirmBooking()" style="width:100%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:white;border:none;border-radius:10px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Confirm Booking</button>
+      </div>
+      <div id="bSuccess" style="display:none;text-align:center;padding:10px 0;">
+        <div style="font-size:3.5rem;margin-bottom:16px;">🎉</div>
+        <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Booking Confirmed!</h2>
+        <p style="color:#777;font-size:0.9rem;line-height:1.6;">Your hotel has been booked. A confirmation will be sent to your email.</p>
+        <div id="bRef" style="background:#f8f4ff;border-radius:10px;padding:14px 20px;margin:16px 0;font-size:1rem;font-weight:700;color:#7c3aed;letter-spacing:0.08em;"></div>
+        <p style="font-size:0.82rem;color:#aaa;">Show this at hotel reception during check-in.</p>
+        <button onclick="closeBooking()" style="width:100%;background:#1a1a1a;color:white;border:none;border-radius:10px;padding:13px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:16px;">Done</button>
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Recommended Tours</div>
+  <div class="hotels-grid">
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>Rice Terrace Cycling Tour</h4><p>Cycle through scenic rice paddies and traditional villages.</p></div></div>
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>Temple Hopping Tour</h4><p>Visit Tanah Lot, Uluwatu and Besakih in one epic day.</p></div></div>
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>Mount Batur Sunrise Trek</h4><p>Early morning hike to the volcano summit for breathtaking sunrise views.</p></div></div>
+  </div>
+</div>
+<script>
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const chevron = btn.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+  }
+  function openBooking(name, desc, price) {
+	    document.getElementById('bHotelName').textContent = name;
+	    document.getElementById('bHotelDesc').textContent = desc;
+	    document.getElementById('bHotelPrice').textContent = price + '/night';
+
+	    const today = new Date();
+	    const fmt = d => d.toISOString().split('T')[0];
+	    const checkout = new Date(today);
+	    checkout.setDate(checkout.getDate() + 2);
+	    document.getElementById('bCheckin').value = fmt(today);
+	    document.getElementById('bCheckout').value = fmt(checkout);
+
+	    document.getElementById('bForm').style.display = 'block';
+	    document.getElementById('bSuccess').style.display = 'none';
+	    document.getElementById('hotelModal').style.display = 'flex';
+	  }
+	  function closeBooking() {
+	    document.getElementById('hotelModal').style.display = 'none';
+	  }
+	  function confirmBooking() {
+		    const firstName = document.getElementById('bFname').value.trim();
+		    const lastName  = document.getElementById('bLname').value.trim();
+		    const email     = document.getElementById('bEmail').value.trim();
+		    const card      = document.getElementById('bCard').value.trim();
+		    const checkIn   = document.getElementById('bCheckin').value;
+		    const checkOut  = document.getElementById('bCheckout').value;
+
+		    if (!firstName || !email || !card || !checkIn || !checkOut) {
+		      alert('Please fill in all required fields.');
+		      return;
+		    }
+
+		    // Collect hidden hotel info
+		    const hotelName     = document.getElementById('bHotelName').textContent;
+		    const hotelLocation = document.getElementById('bHotelDesc').textContent;
+		    const pricePerNight = document.getElementById('bHotelPrice').textContent;
+		    const roomType      = document.getElementById('bRoom').value;
+		    const phone         = document.getElementById('bPhone') ? document.getElementById('bPhone').value : '';
+
+		    // Send to servlet
+		    const formData = new FormData();
+		    formData.append('hotel_name',     hotelName);
+		    formData.append('hotel_location', hotelLocation);
+		    formData.append('price_per_night',pricePerNight);
+		    formData.append('first_name',     firstName);
+		    formData.append('last_name',      lastName);
+		    formData.append('email',          email);
+		    formData.append('phone',          phone);
+		    formData.append('check_in',       checkIn);
+		    formData.append('check_out',      checkOut);
+		    formData.append('room_type',      roomType);
+
+		    fetch('/TravelEase/HotelBookingServlet', {
+		      method: 'POST',
+		      body: formData
+		    })
+		    .then(res => res.text())
+		    .then(ref => {
+		      if (ref === 'ERROR') {
+		        alert('Booking failed. Please try again.');
+		        return;
+		      }
+		      document.getElementById('bRef').textContent = ref;
+		      document.getElementById('bForm').style.display = 'none';
+		      document.getElementById('bSuccess').style.display = 'block';
+		    })
+		    .catch(() => {
+		      alert('Something went wrong. Please try again.');
+		    });
+		  }
+	  function fmtCard(input) {
+	    let val = input.value.replace(/\D/g,'').substring(0,16);
+	    input.value = val.replace(/(.{4})/g,'$1 ').trim();
+	  }
+	  document.getElementById('hotelModal').addEventListener('click', function(e) {
+	    if (e.target === this) closeBooking();
+	  });
+</script>
+</body>
+</html>

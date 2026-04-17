@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manali Trip Plan — TravelEase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; border-bottom: 1px solid #f0f0f0; }
+    .nav-logo { font-size: 1.1rem; font-weight: 800; }
+    .nav-back { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #333; }
+    .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+    .trip-title h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .trip-title p { color: #7c3aed; font-size: 1rem; font-weight: 500; margin-bottom: 16px; }
+    .tags { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tag { background: #f4f4f4; border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; color: #444; font-weight: 500; }
+    .actions { display: flex; gap: 20px; justify-content: flex-end; margin-bottom: 20px; }
+    .action-btn { background: none; border: none; font-size: 0.9rem; color: #555; cursor: pointer; }
+    .hero-wrap { position: relative; margin-bottom: 20px; border-radius: 16px; overflow: hidden; }
+    .hero-wrap img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .hero-wrap .hero-text { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%); display: flex; align-items: flex-end; padding: 32px; }
+    .hero-wrap .hero-text h2 { color: white; font-size: 1.8rem; font-weight: 800; text-align: center; width: 100%; }
+    .accordion { border: 1.5px solid #e8e8e8; border-radius: 12px; margin-bottom: 32px; overflow: hidden; }
+    .accordion-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer; background: #fff; border: none; width: 100%; font-family: 'Inter', sans-serif; }
+    .accordion-left { display: flex; align-items: center; gap: 12px; }
+    .acc-icon { width: 36px; height: 36px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+    .accordion-header span { font-size: 1rem; font-weight: 600; }
+    .chevron { font-size: 1rem; color: #aaa; }
+    .accordion-body { padding: 0 20px 20px; display: none; }
+    .accordion-body.open { display: block; }
+    .day-section { margin-bottom: 36px; }
+    .day-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+    .activity-card { border: 1.5px solid #efefef; border-radius: 12px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; gap: 16px; }
+    .activity-left { flex: 1; }
+    .activity-time { font-size: 0.8rem; color: #aaa; margin-bottom: 10px; }
+    .activity-name { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .act-icon { width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.85rem; flex-shrink: 0; }
+    .activity-desc { font-size: 0.88rem; color: #777; margin-bottom: 12px; }
+    .book-link { color: #7c3aed; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .activity-img { width: 100px; height: 80px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; }
+    .hotels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+    .hotel-card { border: 1.5px solid #efefef; border-radius: 12px; overflow: hidden; }
+    .hotel-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .hotel-body { padding: 14px; }
+    .hotel-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .hotel-body p { font-size: 0.82rem; color: #777; }
+    .add-activity { color: #555; font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 12px 0; border: none; background: none; font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body>
+<nav>
+  <button class="nav-back" onclick="history.back()">←</button>
+  <div class="nav-logo">🌴 TravelEase</div>
+  <div style="width:40px"></div>
+</nav>
+<div class="container">
+  <div class="trip-title">
+    <h1>Travel Planner 🌴</h1>
+    <p>Plan your dream trip with personalized itineraries.</p>
+    <div class="tags"><span class="tag">4 days</span><span class="tag">Manali</span><span class="tag">Adventure</span></div>
+  </div>
+  <div class="actions">
+    <button class="action-btn">↺ Rerun</button><button class="action-btn">⎘ Copy</button><button class="action-btn">💾 Save</button><button class="action-btn">↗ Share</button>
+  </div>
+  <div class="hero-wrap">
+    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=900&q=80" alt="Manali">
+    <div class="hero-text"><h2>Snow-Capped Adventure in Manali</h2></div>
+  </div>
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)"><div class="accordion-left"><div class="acc-icon">✈️</div><span>Find flights</span></div><span class="chevron">▾</span></button>
+    <div class="accordion-body"><p>Fly to Kullu-Manali Airport (KUU) or take an overnight bus from Delhi. Check <a href="https://www.makemytrip.com" target="_blank" style="color:#7c3aed">MakeMyTrip</a>.</p></div>
+  </div>
+  <div class="day-section">
+    <div class="day-title">Day 1 - Arrival & Old Manali</div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">8:00 AM</div><div class="activity-name"><div class="act-icon">🍽️</div>Cafe 1947</div><div class="activity-desc">Cozy Old Manali cafe with pancakes, coffee and mountain views</div></div></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">10:00 AM</div><div class="activity-name"><div class="act-icon">🚶</div>Hadimba Temple</div><div class="activity-desc">Ancient wooden temple surrounded by cedar forest — a must-visit in Manali</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1572894985462-a93e29cb1a17?w=300&q=80" alt="Temple"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">1:00 PM</div><div class="activity-name"><div class="act-icon">🚶</div>Old Manali Market</div><div class="activity-desc">Explore hippie cafes and shops along the charming Old Manali lanes</div></div></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">4:00 PM</div><div class="activity-name"><div class="act-icon">🚶</div>Beas River Walk</div><div class="activity-desc">Stroll along the gushing Beas River and enjoy the mountain scenery</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="River"></div>
+    <button class="add-activity">+ Add activity</button>
+  </div>
+  <div class="day-section">
+    <div class="day-title">Day 2 - Rohtang Pass & Solang Valley</div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">7:00 AM</div><div class="activity-name"><div class="act-icon">🍽️</div>Johnson's Cafe</div><div class="activity-desc">Early breakfast at this classic Manali cafe before heading to the pass</div></div></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">9:00 AM</div><div class="activity-name"><div class="act-icon">🚶</div>Rohtang Pass</div><div class="activity-desc">Drive up to 13,050 ft for stunning snow and Himalayan panoramas</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1600757543900-5f2d9cee5fd8?w=300&q=80" alt="Rohtang"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">1:00 PM</div><div class="activity-name"><div class="act-icon">🚶</div>Solang Valley</div><div class="activity-desc">Try skiing, zorbing and paragliding in the adventure capital of Manali</div><a class="book-link" href="#">🎟 Book a Tour</a></div><img class="activity-img" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=300&q=80" alt="Solang"></div>
+    <div class="activity-card"><div class="activity-left"><div class="activity-time">4:00 PM</div><div class="activity-name"><div class="act-icon">🍽️</div>Drifter's Inn</div><div class="activity-desc">Warm up with hot momos and thukpa after a day in the snow</div></div></div>
+    <div class="accordion" style="margin-top:16px">
+      <button class="accordion-header" onclick="toggleAcc(this)"><div class="accordion-left"><div class="acc-icon">🏨</div><span>Find hotels in Manali</span></div><span class="chevron">▾</span></button>
+      <div class="accordion-body"><p>Stay at a cozy mountain resort with fireplace and valley views</p><br><button style="background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;">Find hotels →</button></div>
+    </div>
+    <button class="add-activity">+ Add activity</button>
+  </div>
+    <div class="section-title">Recommended Hotels</div>
+  <div class="hotels-grid">
+    <div class="hotel-card" onclick="openBooking('The Himalayan Resort & Spa','Old Manali Road, Manali','₹9,999')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>The Himalayan Resort & Spa</h4><p>Luxury mountain resort with panoramic Himalayan views and spa.</p></div>
+    </div>
+    <div class="hotel-card" onclick="openBooking('Snow Valley Resorts','Hadimba Road, Manali','₹5,499')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>Snow Valley Resorts</h4><p>Cozy mountain cottages surrounded by apple orchards and pine trees.</p></div>
+    </div>
+    <div class="hotel-card" onclick="openBooking('Hotel Beas Resorts','Near Beas River, Manali','₹3,199')" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Hotel">
+      <div class="hotel-body"><h4>Hotel Beas Resorts</h4><p>Budget-friendly hotel with riverside location and mountain views.</p></div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="hotelModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:white;border-radius:20px;padding:36px;max-width:460px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+      <button onclick="closeBooking()" style="position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#aaa;">×</button>
+      <div id="bForm">
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px;">Book Your Stay</h2>
+        <p style="color:#888;font-size:0.9rem;margin-bottom:20px;">Fill in your details to confirm the reservation</p>
+        <div style="background:#f8f4ff;border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div id="bHotelName" style="font-size:1rem;font-weight:700;"></div>
+            <div id="bHotelDesc" style="font-size:0.8rem;color:#888;margin-top:3px;"></div>
+          </div>
+          <div id="bHotelPrice" style="font-size:1.3rem;font-weight:800;color:#7c3aed;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">First Name</label><input id="bFname" type="text" placeholder="Anusha" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Last Name</label><input id="bLname" type="text" placeholder="Acharya" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Email Address</label>
+          <input id="bEmail" type="email" placeholder="you@email.com" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+        </div>
+        <div style="margin-bottom:14px;">
+  <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Phone Number</label>
+  <input id="bPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Check In</label><input id="bCheckin" type="date" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Check Out</label><input id="bCheckout" type="date" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Room Type</label>
+          <select id="bRoom" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+            <option>Deluxe Room</option><option>Mountain View Suite</option><option>Cottage</option><option>Standard Room</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Card Number</label>
+          <input id="bCard" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">Expiry (MM/YY)</label><input type="text" placeholder="08/27" maxlength="5" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+          <div><label style="display:block;font-size:0.8rem;font-weight:600;color:#555;margin-bottom:5px;">CVV</label><input type="text" placeholder="123" maxlength="3" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;"></div>
+        </div>
+        <button onclick="confirmBooking()" style="width:100%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:white;border:none;border-radius:10px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Confirm Booking</button>
+      </div>
+      <div id="bSuccess" style="display:none;text-align:center;padding:10px 0;">
+        <div style="font-size:3.5rem;margin-bottom:16px;">🎉</div>
+        <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Booking Confirmed!</h2>
+        <p style="color:#777;font-size:0.9rem;line-height:1.6;">Your hotel has been booked. A confirmation will be sent to your email.</p>
+        <div id="bRef" style="background:#f8f4ff;border-radius:10px;padding:14px 20px;margin:16px 0;font-size:1rem;font-weight:700;color:#7c3aed;letter-spacing:0.08em;"></div>
+        <p style="font-size:0.82rem;color:#aaa;">Show this at hotel reception during check-in.</p>
+        <button onclick="closeBooking()" style="width:100%;background:#1a1a1a;color:white;border:none;border-radius:10px;padding:13px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:16px;">Done</button>
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Recommended Tours</div>
+  <div class="hotels-grid">
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1600757543900-5f2d9cee5fd8?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>Rohtang Pass Day Trip</h4><p>Full day excursion to the snow-covered mountain pass with jeep ride.</p></div></div>
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>River Rafting on Beas</h4><p>Thrilling white water rafting experience through Himalayan rapids.</p></div></div>
+    <div class="hotel-card"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&q=80" alt="Tour"><div class="hotel-body"><h4>Paragliding in Solang</h4><p>Soar above the valley with certified instructors for an epic experience.</p></div></div>
+  </div>
+</div>
+<script>
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const chevron = btn.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+  }
+  function openBooking(name, desc, price) {
+	    document.getElementById('bHotelName').textContent = name;
+	    document.getElementById('bHotelDesc').textContent = desc;
+	    document.getElementById('bHotelPrice').textContent = price + '/night';
+
+	    const today = new Date();
+	    const fmt = d => d.toISOString().split('T')[0];
+	    const checkout = new Date(today);
+	    checkout.setDate(checkout.getDate() + 2);
+	    document.getElementById('bCheckin').value = fmt(today);
+	    document.getElementById('bCheckout').value = fmt(checkout);
+
+	    document.getElementById('bForm').style.display = 'block';
+	    document.getElementById('bSuccess').style.display = 'none';
+	    document.getElementById('hotelModal').style.display = 'flex';
+	  }
+	  function closeBooking() {
+	    document.getElementById('hotelModal').style.display = 'none';
+	  }
+	  function confirmBooking() {
+		    const firstName = document.getElementById('bFname').value.trim();
+		    const lastName  = document.getElementById('bLname').value.trim();
+		    const email     = document.getElementById('bEmail').value.trim();
+		    const card      = document.getElementById('bCard').value.trim();
+		    const checkIn   = document.getElementById('bCheckin').value;
+		    const checkOut  = document.getElementById('bCheckout').value;
+
+		    if (!firstName || !email || !card || !checkIn || !checkOut) {
+		      alert('Please fill in all required fields.');
+		      return;
+		    }
+
+		    // Collect hidden hotel info
+		    const hotelName     = document.getElementById('bHotelName').textContent;
+		    const hotelLocation = document.getElementById('bHotelDesc').textContent;
+		    const pricePerNight = document.getElementById('bHotelPrice').textContent;
+		    const roomType      = document.getElementById('bRoom').value;
+		    const phone         = document.getElementById('bPhone') ? document.getElementById('bPhone').value : '';
+
+		    // Send to servlet
+		    const formData = new FormData();
+		    formData.append('hotel_name',     hotelName);
+		    formData.append('hotel_location', hotelLocation);
+		    formData.append('price_per_night',pricePerNight);
+		    formData.append('first_name',     firstName);
+		    formData.append('last_name',      lastName);
+		    formData.append('email',          email);
+		    formData.append('phone',          phone);
+		    formData.append('check_in',       checkIn);
+		    formData.append('check_out',      checkOut);
+		    formData.append('room_type',      roomType);
+
+		    fetch('/TravelEase/HotelBookingServlet', {
+		      method: 'POST',
+		      body: formData
+		    })
+		    .then(res => res.text())
+		    .then(ref => {
+		      if (ref === 'ERROR') {
+		        alert('Booking failed. Please try again.');
+		        return;
+		      }
+		      document.getElementById('bRef').textContent = ref;
+		      document.getElementById('bForm').style.display = 'none';
+		      document.getElementById('bSuccess').style.display = 'block';
+		    })
+		    .catch(() => {
+		      alert('Something went wrong. Please try again.');
+		    });
+		  }
+	  function fmtCard(input) {
+	    let val = input.value.replace(/\D/g,'').substring(0,16);
+	    input.value = val.replace(/(.{4})/g,'$1 ').trim();
+	  }
+	  document.getElementById('hotelModal').addEventListener('click', function(e) {
+	    if (e.target === this) closeBooking();
+	  });
+</script>
+</body>
+</html>

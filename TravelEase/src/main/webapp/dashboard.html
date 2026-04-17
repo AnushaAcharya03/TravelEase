@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TravelEase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover { color: #7c3aed; }
+    .nav-logout {
+      background: #f4f4f4;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #333;
+    }
+    .nav-logout:hover { background: #ececec; }
+
+    /* HERO */
+    .hero {
+      padding: 60px 40px 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #7c3aed;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    /* FORM */
+    .planner-form {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px 40px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #333;
+      background: #fff;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    .form-group select:focus,
+    .form-group input:focus {
+      border-color: #7c3aed;
+    }
+    .btn-run {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: auto;
+      transition: background 0.2s;
+    }
+    .btn-run:hover { background: #6d28d9; }
+
+    /* TRIPS GRID */
+    .trips-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+    }
+    .trips-box {
+      border: 1.5px solid #e8e8e8;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .trips-box h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 28px;
+      color: #1a1a1a;
+    }
+    .trips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trip-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #f0f0f0;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .trip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .trip-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+    .trip-card-body {
+      padding: 12px;
+    }
+    .trip-card-body h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .trip-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: #f4f4f4;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    /* CTA */
+    .cta-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .cta-text p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .btn-tailor {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-tailor:hover { background: #6d28d9; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #f0f0f0;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🌴 TravelEase</div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Home</a></li>
+      <li><a href="plantrip.html">Plan Trip</a></li>
+    </ul>
+    <button class="nav-logout" onclick="location.href='login.html'">Logout</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Travel Planner 🌴</h1>
+    <p>Plan your dream trip with personalized itineraries.</p>
+  </div>
+
+  <!-- PLAN FORM -->
+  <div class="planner-form">
+    <form action="TripServlet" method="post">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Travel days</label>
+          <select name="travel_days">
+            <option value="">Travel days</option>
+            <option>1 day</option>
+            <option>2 days</option>
+            <option>3 days</option>
+            <option>4 days</option>
+            <option>5 days</option>
+            <option>6 days</option>
+            <option>7 days</option>
+            <option>10 days</option>
+            <option>14 days</option>
+          </select>
+        </div>
+        <div class="form-group">
+  <label>Destination</label>
+  <input type="text" name="destination" 
+         placeholder="Search destination..." 
+         list="destinations">
+  <datalist id="destinations">
+    <option value="Goa, India">
+    <option value="Kerala, India">
+    <option value="Manali, India">
+    <option value="Bali, Indonesia">
+    <option value="Bangkok, Thailand">
+    <option value="Tokyo, Japan">
+    <option value="Cape Town, South Africa">
+  </datalist>
+</div>
+        <div class="form-group">
+          <label>Travel style</label>
+          <select name="travel_style">
+            <option value="">Travel style</option>
+            <option>Adventure</option>
+            <option>Relaxation</option>
+            <option>Family-Friendly</option>
+            <option>Romantic</option>
+            <option>Cultural</option>
+            <option>Budget</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-run">✦ Plan Trip</button>
+    </form>
+  </div>
+
+  <!-- RECENTLY CREATED TRIPS -->
+  <div class="trips-section">
+    <div class="trips-box">
+      <h2>Recently Created Trip Plans</h2>
+      <div class="trips-grid">
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&q=80" alt="Chile">
+          <div class="trip-card-body">
+            <h4>6 Days Adventure in Chile</h4>
+            <div class="trip-tags">
+              <span class="tag">6 days</span>
+              <span class="tag">Chile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80" alt="Egypt">
+          <div class="trip-card-body">
+            <h4>5-Day Family-Friendly Trip to Egypt</h4>
+            <div class="trip-tags">
+              <span class="tag">5 days</span>
+              <span class="tag">Egypt</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Switzerland">
+          <div class="trip-card-body">
+            <h4>4 Days in Switzerland Mountains</h4>
+            <div class="trip-tags">
+              <span class="tag">4 days</span>
+              <span class="tag">Switzerland</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
+          <div class="trip-card-body">
+            <h4>5-Day Romantic Getaway in Dubai</h4>
+            <div class="trip-tags">
+              <span class="tag">5 days</span>
+              <span class="tag">Dubai</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=80" alt="India">
+          <div class="trip-card-body">
+            <h4>7 Days Cultural Trip to India</h4>
+            <div class="trip-tags">
+              <span class="tag">7 days</span>
+              <span class="tag">India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=400&q=80" alt="Bali">
+          <div class="trip-card-body">
+            <h4>5-Day Relaxation Trip in Bali</h4>
+            <div class="trip-tags">
+              <span class="tag">5 days</span>
+              <span class="tag">Bali</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=400&q=80" alt="Paris">
+          <div class="trip-card-body">
+            <h4>3-Day Romantic Trip to Paris</h4>
+            <div class="trip-tags">
+              <span class="tag">3 days</span>
+              <span class="tag">Paris</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80" alt="Japan">
+          <div class="trip-card-body">
+            <h4>6-Day Adventure Trip to Japan</h4>
+            <div class="trip-tags">
+              <span class="tag">6 days</span>
+              <span class="tag">Japan</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-text">
+      <h3>Don't see the right plan for you?</h3>
+      <p>We've got you covered</p>
+    </div>
+    <button class="btn-tailor" onclick="location.href='plantrip.html'">✦ Tailor your plan</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">🌴 TravelEase</div>
+      <p>© 2026 TravelEase. All rights reserved.</p>
+    </div>
+    <div>
+      <p style="font-weight:600; margin-bottom:8px;">Explore More</p>
+      <p>Plan trips your way</p>
+    </div>
+  </footer>
+
+</body>
+</html>

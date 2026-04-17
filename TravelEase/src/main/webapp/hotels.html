@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Hotels — TravelEase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f8f8f8; color: #1a1a1a; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px; background: #fff; border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 800; }
+    .nav-back { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #333; }
+    .nav-back:hover { color: #7c3aed; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    .page-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+    .page-sub { color: #7c3aed; font-size: 0.95rem; font-weight: 500; margin-bottom: 32px; }
+
+    /* SEARCH BAR */
+    .search-bar {
+      background: #fff; border-radius: 16px; padding: 24px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 16px; margin-bottom: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .search-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: #888; margin-bottom: 6px;
+    }
+    .search-group input, .search-group select {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid #e8e8e8; border-radius: 10px;
+      font-size: 0.9rem; font-family: 'Inter', sans-serif;
+      outline: none; background: #fafafa;
+    }
+    .search-group input:focus, .search-group select:focus { border-color: #7c3aed; }
+    .btn-search {
+      background: #7c3aed; color: white; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; align-self: flex-end;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-search:hover { background: #6d28d9; }
+
+    /* FILTERS */
+    .filters {
+      display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #fff; border: 1.5px solid #e8e8e8;
+      padding: 8px 16px; border-radius: 20px; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; color: #444;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #7c3aed; color: white; border-color: #7c3aed;
+    }
+
+    /* RESULTS COUNT */
+    .results-count { font-size: 0.9rem; color: #888; margin-bottom: 20px; }
+    .results-count span { color: #1a1a1a; font-weight: 700; }
+
+    /* HOTEL CARD */
+    .hotel-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      display: flex; margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hotel-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .hotel-img {
+      width: 260px; flex-shrink: 0;
+      object-fit: cover; display: block;
+    }
+    .hotel-body {
+      padding: 24px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hotel-top { margin-bottom: 12px; }
+    .hotel-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .hotel-location { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 10px; }
+    .hotel-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hotel-tag {
+      background: #f0edff; color: #7c3aed;
+      padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+    }
+    .hotel-desc { font-size: 0.88rem; color: #666; line-height: 1.6; }
+    .hotel-bottom {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-top: 16px;
+    }
+    .hotel-price { }
+    .price-label { font-size: 0.78rem; color: #aaa; }
+    .price-amount { font-size: 1.5rem; font-weight: 800; color: #1a1a1a; }
+    .price-amount span { font-size: 0.85rem; font-weight: 500; color: #888; }
+    .btn-book {
+      background: #7c3aed; color: white; border: none;
+      padding: 12px 28px; border-radius: 10px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif;
+    }
+    .btn-book:hover { background: #6d28d9; }
+    .rating-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #f0fdf4; color: #16a34a;
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 0.82rem; font-weight: 700; margin-left: 8px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 40px;
+      max-width: 460px; width: 90%; text-align: center;
+    }
+    .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+    .modal h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .modal p { color: #666; font-size: 0.95rem; margin-bottom: 24px; }
+    .modal-details {
+      background: #f8f5ff; border-radius: 12px; padding: 16px;
+      margin-bottom: 24px; text-align: left;
+    }
+    .modal-details p { color: #444; font-size: 0.9rem; margin-bottom: 6px; }
+    .modal-details strong { color: #1a1a1a; }
+    .btn-close {
+      background: #7c3aed; color: white; border: none;
+      padding: 12px 32px; border-radius: 10px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-back" onclick="history.back()">←</button>
+  <div class="nav-logo">🌴 TravelEase</div>
+  <div style="width:40px"></div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <h1 class="page-title">🏨 Book Hotels</h1>
+  <p class="page-sub">Find and book the perfect stay for your trip</p>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <div class="search-group">
+      <label>Destination</label>
+      <input type="text" placeholder="e.g. Goa, Kerala, Bali" id="searchDest" value="Goa, India">
+    </div>
+    <div class="search-group">
+      <label>Check In</label>
+      <input type="date" id="checkIn">
+    </div>
+    <div class="search-group">
+      <label>Check Out</label>
+      <input type="date" id="checkOut">
+    </div>
+    <button class="btn-search" onclick="searchHotels()">Search</button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Budget</button>
+    <button class="filter-btn">Mid Range</button>
+    <button class="filter-btn">Luxury</button>
+    <button class="filter-btn">Beach</button>
+    <button class="filter-btn">Mountain</button>
+    <button class="filter-btn">City</button>
+  </div>
+
+  <p class="results-count"><span>6 hotels</span> found in Goa, India</p>
+
+  <!-- HOTEL CARDS -->
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80" alt="Taj">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">Taj Fort Aguada Resort & Spa <span class="rating-badge">⭐ 4.8</span></div>
+        <div class="hotel-location">📍 Fort Aguada, North Goa</div>
+        <div class="stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">🏖️ Beachfront</span>
+          <span class="hotel-tag">🏊 Pool</span>
+          <span class="hotel-tag">🍽️ Restaurant</span>
+          <span class="hotel-tag">🧖 Spa</span>
+        </div>
+        <div class="hotel-desc">Luxury resort offering stunning sea views with private beach access. Perfect for couples and honeymooners seeking an unforgettable Goa experience.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹12,500 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('Taj Fort Aguada Resort & Spa', '₹12,500')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=400&q=80" alt="Leela">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">The Leela Goa <span class="rating-badge">⭐ 4.7</span></div>
+        <div class="hotel-location">📍 Cavelossim, South Goa</div>
+        <div class="stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">🌊 Lagoon</span>
+          <span class="hotel-tag">🏊 Pool</span>
+          <span class="hotel-tag">🎾 Tennis</span>
+          <span class="hotel-tag">🍽️ Fine Dining</span>
+        </div>
+        <div class="hotel-desc">A tranquil beachfront property with lush gardens and lagoon. Ideal for families and couples looking for a peaceful luxury retreat.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹9,800 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('The Leela Goa', '₹9,800')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&q=80" alt="Alila">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">Alila Diwa Goa <span class="rating-badge">⭐ 4.6</span></div>
+        <div class="hotel-location">📍 Majorda, South Goa</div>
+        <div class="stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">🌾 Paddy Views</span>
+          <span class="hotel-tag">🏊 Infinity Pool</span>
+          <span class="hotel-tag">🧖 Spa</span>
+        </div>
+        <div class="hotel-desc">A serene sanctuary with paddy field views offering an intimate experience. Known for its warm hospitality and Goan cultural experiences.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹8,200 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('Alila Diwa Goa', '₹8,200')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="W Goa">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">W Goa <span class="rating-badge">⭐ 4.5</span></div>
+        <div class="hotel-location">📍 Vagator Beach, North Goa</div>
+        <div class="stars">★★★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">🎵 Rooftop Bar</span>
+          <span class="hotel-tag">🏖️ Beach Access</span>
+          <span class="hotel-tag">🏊 Pool</span>
+        </div>
+        <div class="hotel-desc">Trendy luxury hotel perched above Vagator Beach with stunning sunset views. Popular among young travellers and party lovers.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹7,500 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('W Goa', '₹7,500')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="Novotel">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">Novotel Goa Candolim <span class="rating-badge">⭐ 4.3</span></div>
+        <div class="hotel-location">📍 Candolim, North Goa</div>
+        <div class="stars">★★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">👨‍👩‍👧 Family</span>
+          <span class="hotel-tag">🏊 Pool</span>
+          <span class="hotel-tag">🍽️ Buffet</span>
+        </div>
+        <div class="hotel-desc">Great value 4-star hotel perfect for families. Walking distance to Candolim Beach with excellent buffet breakfast included.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹4,500 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('Novotel Goa Candolim', '₹4,500')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <img class="hotel-img" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&q=80" alt="Budget">
+    <div class="hotel-body">
+      <div class="hotel-top">
+        <div class="hotel-name">The Baga Marina <span class="rating-badge">⭐ 4.1</span></div>
+        <div class="hotel-location">📍 Baga Beach, North Goa</div>
+        <div class="stars">★★★</div>
+        <div class="hotel-tags">
+          <span class="hotel-tag">💰 Budget</span>
+          <span class="hotel-tag">🏖️ Near Beach</span>
+          <span class="hotel-tag">🍽️ Restaurant</span>
+        </div>
+        <div class="hotel-desc">Affordable and clean 3-star hotel just 5 minutes walk from Baga Beach. Great for budget travellers who want a comfortable stay.</div>
+      </div>
+      <div class="hotel-bottom">
+        <div class="hotel-price">
+          <div class="price-label">Per night from</div>
+          <div class="price-amount">₹2,200 <span>/ night</span></div>
+        </div>
+        <button class="btn-book" onclick="bookHotel('The Baga Marina', '₹2,200')">Book Now →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your hotel has been successfully booked</p>
+    <div class="modal-details">
+      <p><strong>Hotel:</strong> <span id="modal-hotel"></span></p>
+      <p><strong>Price:</strong> <span id="modal-price"></span> per night</p>
+      <p><strong>Check In:</strong> <span id="modal-checkin"></span></p>
+      <p><strong>Check Out:</strong> <span id="modal-checkout"></span></p>
+      <p><strong>Status:</strong> ✅ Confirmed</p>
+    </div>
+    <button class="btn-close" onclick="closeModal()">Back to Dashboard</button>
+  </div>
+</div>
+
+<script>
+  // Set default dates
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const dayAfter = new Date(today);
+  dayAfter.setDate(dayAfter.getDate() + 3);
+  document.getElementById('checkIn').valueAsDate = tomorrow;
+  document.getElementById('checkOut').valueAsDate = dayAfter;
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Book hotel
+  function bookHotel(name, price) {
+    document.getElementById('modal-hotel').textContent = name;
+    document.getElementById('modal-price').textContent = price;
+    document.getElementById('modal-checkin').textContent = document.getElementById('checkIn').value;
+    document.getElementById('modal-checkout').textContent = document.getElementById('checkOut').value;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    window.location.href = 'dashboard.html';
+  }
+
+  function searchHotels() {
+    const dest = document.getElementById('searchDest').value;
+    document.querySelector('.results-count').innerHTML = '<span>6 hotels</span> found in ' + dest;
+  }
+</script>
+
+</body>
+</html>
